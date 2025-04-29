@@ -22,7 +22,7 @@ jobs:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
       - name: Build UEFI for xiaomi pad 5.
-        run: bash ./setup_env.sh -p apt && && bash ./build_uefi.sh -d nabu -c
+        run: bash ./setup_env.sh -p apt && bash ./build_uefi.sh -d nabu -c
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
