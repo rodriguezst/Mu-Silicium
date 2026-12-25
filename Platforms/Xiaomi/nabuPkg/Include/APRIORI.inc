@@ -44,7 +44,7 @@ APRIORI DXE {
   INF Binaries/nabu/QcomPkg/Drivers/SPMIDxe/SPMIDxe.inf
   INF Binaries/nabu/QcomPkg/Drivers/DDRInfoDxe/DDRInfoDxe.inf
 
-  INF MdeModulePkg/Universal/ResetSystemRuntimeDxe/ResetSystemRuntimeDxe.inf
+  INF Binaries/nabu/QcomPkg/Drivers/ResetRuntimeDxe/ResetRuntimeDxe.inf
 
   INF Binaries/nabu/QcomPkg/Drivers/I2CDxe/I2CDxe.inf
   INF Binaries/nabu/QcomPkg/Drivers/PmicDxe/PmicDxeLa.inf
