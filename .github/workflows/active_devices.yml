@@ -11,6 +11,11 @@ on:
       - 'Silicon/**'
       - 'Silicium-ACPI'
   workflow_dispatch:
+    inputs:
+      nabu_release:
+        description: Build only Nabu in RELEASE mode
+        type: boolean
+        default: false
   pull_request:
     types: [opened, reopened]
     paths:
@@ -28,12 +33,18 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      - name: Build Nabu RELEASE
+        if: github.event_name == 'workflow_dispatch' && inputs.nabu_release
+        run: bash ./setup_env.sh -p apt && ./build_uefi.py -d nabu -r RELEASE -c -m 0
       - name: Build UEFI for active devices
+        if: github.event_name != 'workflow_dispatch' || inputs.nabu_release != true
         run: bash ./setup_env.sh -p apt && bash ./build_active_devices.sh -r DEBUG
 
       - name: Upload UEFI images
         uses: actions/upload-artifact@v7
         with:
           name: uefi-images
-          path: ./Mu-*
+          path: |
+            ./Mu-*
+            ./Build/*Pkg/*_CLANGPDB/FV/SILICIUM_UEFI.fd
           compression-level: 9
